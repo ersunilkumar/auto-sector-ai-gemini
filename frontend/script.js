@@ -1,75 +1,88 @@
-/* ---------------------------
-   AI QUERY FUNCTION
----------------------------- */
-async function askAI(queryFromVoice = null) {
-    const input = document.getElementById("queryInput");
-    const answerBox = document.getElementById("answerBox");
+let darkMode = true;
 
-    const userQuery = queryFromVoice || input.value.trim();
+/* Auto-expand textarea */
+function autoGrow(el) {
+    el.style.height = "auto";
+    el.style.height = el.scrollHeight + "px";
+}
 
-    if (!userQuery) {
-        answerBox.innerText = "⚠️ Please enter or speak a query.";
-        return;
-    }
-
-    answerBox.innerText = "🤖 Thinking... please wait";
-
-    try {
-        const response = await fetch("/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ query: userQuery })
-        });
-
-        if (!response.ok) {
-            throw new Error("Backend error");
-        }
-
-        const data = await response.json();
-        answerBox.innerText = data.answer || "No answer received.";
-
-    } catch (error) {
-        console.error("API Error:", error);
-        answerBox.innerText = "❌ Error connecting to AI service.";
+/* Enter key */
+function handleEnter(e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        askAI();
     }
 }
 
-/* ---------------------------
-   VOICE INPUT (GLOBAL FUNCTION)
----------------------------- */
+/* Theme toggle */
+function toggleTheme() {
+    document.body.classList.toggle("light");
+    darkMode = !darkMode;
+}
+
+/* Typing animation */
+function typeText(element, text) {
+    element.innerHTML = "";
+    let i = 0;
+    const timer = setInterval(() => {
+        element.innerHTML += text.charAt(i);
+        i++;
+        element.scrollIntoView({ behavior: "smooth", block: "end" });
+        if (i >= text.length) clearInterval(timer);
+    }, 15);
+}
+
+/* Main AI function */
+async function askAI(voiceText = null) {
+    const input = document.getElementById("queryInput");
+    const chat = document.getElementById("chatArea");
+
+    const question = voiceText || input.value.trim();
+    if (!question) return;
+
+    input.value = "";
+    autoGrow(input);
+
+    // User bubble
+    const userDiv = document.createElement("div");
+    userDiv.className = "user-bubble";
+    userDiv.innerText = question;
+    chat.appendChild(userDiv);
+
+    // AI bubble
+    const aiDiv = document.createElement("div");
+    aiDiv.className = "ai-bubble";
+    aiDiv.innerText = "Thinking…";
+    chat.appendChild(aiDiv);
+
+    chat.scrollTop = chat.scrollHeight;
+
+    try {
+        const res = await fetch("/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ query: question })
+        });
+
+        const data = await res.json();
+        typeText(aiDiv, data.answer || "No response.");
+
+    } catch {
+        aiDiv.innerText = "❌ Failed to connect.";
+    }
+}
+
+/* Voice input */
 function startVoiceInput() {
-    // Chrome-only Web Speech API
     if (!("webkitSpeechRecognition" in window)) {
-        alert("Voice input is not supported in this browser.");
+        alert("Voice input not supported");
         return;
     }
 
-    const recognition = new webkitSpeechRecognition();
-    recognition.lang = "en-IN";
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
+    const recog = new webkitSpeechRecognition();
+    recog.lang = "en-IN";
+    recog.start();
 
-    recognition.start();
-
-    recognition.onstart = function () {
-        console.log("🎤 Voice recognition started");
-    };
-
-    recognition.onresult = function (event) {
-        const voiceText = event.results[0][0].transcript;
-        document.getElementById("queryInput").value = voiceText;
-        askAI(voiceText);
-    };
-
-    recognition.onerror = function (event) {
-        console.error("Voice error:", event.error);
-        alert("Voice recognition failed. Please try again.");
-    };
-
-    recognition.onend = function () {
-        console.log("🎤 Voice recognition ended");
-    };
+    recog.onresult = e => askAI(e.results[0][0].transcript);
 }
 
