@@ -5,98 +5,106 @@
     font-family: "Segoe UI", system-ui, sans-serif;
 }
 
+html, body {
+    height: 100%;
+}
+
+/* ---------- BACKGROUND ---------- */
 body {
-    height: 100vh;
-    background: url("https://plus.unsplash.com/premium_photo-1737597230788-21c5a56d5d8a")
-        center / cover no-repeat fixed;
+    background-image: url("https://plus.unsplash.com/premium_photo-1737597230788-21c5a56d5d8a");
+    background-size: cover;
+    background-position: center;
 }
 
 /* Blur overlay */
 .overlay {
     height: 100%;
-    backdrop-filter: blur(14px);
-    background: rgba(0,0,0,0.65);
+    width: 100%;
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ---------- APP CONTAINER ---------- */
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    height: 95vh;
+    background: rgba(20,20,20,0.9);
+    border-radius: 14px;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+    padding: 14px;
+    text-align: center;
+    background: rgba(0,0,0,0.4);
+    border-bottom: 1px solid #333;
+}
+
+.header h1 {
+    font-size: 1.4rem;
     color: #fff;
 }
 
-/* Top bar */
-.top-bar {
-    display: flex;
-    justify-content: space-between;
-    padding: 14px 20px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-}
-
-.top-bar button {
-    background: none;
-    border: none;
-    font-size: 20px;
-    cursor: pointer;
-    color: #fff;
-}
-
-/* Chat area */
+/* ---------- CHAT AREA ---------- */
 .chat-area {
     flex: 1;
-    padding: 25px 20%;
+    padding: 15px;
     overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-/* Chat bubbles */
-.user-bubble,
-.ai-bubble {
-    max-width: 85%;
-    padding: 16px 18px;
-    margin-bottom: 18px;
-    border-radius: 14px;
-    line-height: 1.7;
-    white-space: pre-wrap;
+/* Message bubbles */
+.message {
+    max-width: 90%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    word-wrap: break-word;
 }
 
-.user-bubble {
+.message.user {
+    align-self: flex-end;
     background: #ff9800;
     color: #000;
-    margin-left: auto;
 }
 
-.ai-bubble {
-    background: rgba(255,255,255,0.1);
+.message.ai {
+    align-self: flex-start;
+    background: #1e1e1e;
+    color: #fff;
 }
 
-/* Code blocks */
-.ai-bubble pre {
-    background: #000;
-    padding: 12px;
-    border-radius: 8px;
-    overflow-x: auto;
-    margin-top: 10px;
-}
-
-/* Input bar */
-.input-bar {
+/* ---------- INPUT AREA ---------- */
+.input-area {
     display: flex;
-    gap: 10px;
-    padding: 14px 20%;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    background: rgba(10,10,10,0.9);
+    gap: 8px;
+    padding: 12px;
+    background: rgba(0,0,0,0.4);
+    border-top: 1px solid #333;
 }
 
-textarea {
+.input-area input {
     flex: 1;
-    resize: none;
-    padding: 12px;
-    border-radius: 10px;
+    padding: 10px;
+    border-radius: 8px;
     border: none;
     outline: none;
-    font-size: 1rem;
-    max-height: 180px;
+    font-size: 0.95rem;
 }
 
-button {
-    padding: 0 18px;
-    border-radius: 10px;
+.input-area button {
+    padding: 10px 12px;
+    border-radius: 8px;
     border: none;
     background: #ff9800;
     font-weight: bold;
@@ -107,20 +115,14 @@ button {
     background: #03a9f4;
 }
 
-/* Light mode */
-.light {
-    background: rgba(255,255,255,0.7);
-    color: #000;
-}
+/* ---------- DESKTOP IMPROVEMENTS ---------- */
+@media (min-width: 768px) {
+    .app-container {
+        max-width: 700px;
+    }
 
-.light .ai-bubble {
-    background: rgba(0,0,0,0.08);
-}
-
-@media (max-width: 900px) {
-    .chat-area,
-    .input-bar {
-        padding: 15px;
+    .message {
+        font-size: 1rem;
     }
 }
 

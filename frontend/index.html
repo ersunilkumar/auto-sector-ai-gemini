@@ -2,41 +2,41 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Auto Sector AI</title>
+    <title>Auto Sector AI Assistant</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <!-- Background overlay -->
     <div class="overlay">
+        <div class="app-container">
 
-        <!-- Header -->
-        <div class="top-bar">
-            <h1>🚗 Auto Sector AI</h1>
-            <button onclick="toggleTheme()">🌙</button>
+            <!-- Header -->
+            <header class="header">
+                <h1>🚗 Auto Sector AI</h1>
+            </header>
+
+            <!-- Chat Area -->
+            <main id="chatArea" class="chat-area">
+                <div class="message ai">
+                    Ask me anything about cars, bikes, mileage, price, insurance…
+                </div>
+            </main>
+
+            <!-- Input Area -->
+            <footer class="input-area">
+                <input
+                    type="text"
+                    id="queryInput"
+                    placeholder="Ask about cars, bikes, mileage…"
+                    onkeydown="handleEnter(event)"
+                />
+                <button onclick="askAI()">Ask</button>
+                <button class="voice-btn" onclick="startVoiceInput()">🎤</button>
+            </footer>
+
         </div>
-
-        <!-- Chat Area -->
-        <div id="chatArea" class="chat-area">
-            <div class="ai-bubble">
-                Ask anything about cars, bikes, mileage, EVs, pricing…
-            </div>
-        </div>
-
-        <!-- Input Bar -->
-        <div class="input-bar">
-            <textarea
-                id="queryInput"
-                placeholder="Ask something…"
-                rows="1"
-                oninput="autoGrow(this)"
-                onkeydown="handleEnter(event)">
-            </textarea>
-
-            <button onclick="askAI()">Ask</button>
-            <button class="voice-btn" onclick="startVoiceInput()">🎤</button>
-        </div>
-
     </div>
 
     <script src="script.js"></script>
